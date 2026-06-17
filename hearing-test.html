@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سماع Smart Hear | اختبار السمع الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --bg: #f5fbff;
+            --card: #ffffff;
+            --text: #222;
+            --main: #4da6ff;
+            --second: #9d7dff;
+            --gray: #666;
+            --success: #2e7d32;
+            --danger: #c62828;
+        }
+
+        .dark {
+            --bg: #081321;
+            --card: #132238;
+            --text: #ffffff;
+            --gray: #aaa;
+        }
+
+        body {
+            background: var(--bg);
+            min-height: 100vh;
+            padding: 20px;
+            transition: .4s;
+            overflow-x: hidden;
+            color: var(--text);
+        }
+
+        .bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: .1;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .circle1 { width: 300px; height: 300px; background: #79c7ff; top: -100px; right: -100px; }
+        .circle2 { width: 350px; height: 350px; background: #ffd86b; bottom: -120px; left: -120px; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .logo img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: white;
+            padding: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .theme-btn, .home-btn {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .theme-btn {
+            background: #ffd54f;
+        }
+
+        .home-btn {
+            background: var(--main);
+            color: white !important;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.05);
+            background: var(--second);
+        }
+
+        .title-box {
+            background: linear-gradient(45deg, var(--main), var(--second));
+            padding: 30px;
+            border-radius: 30px;
+            color: white;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title-box h1 { font-size: 35px; margin-bottom: 10px; }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .box {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+            text-align: center;
+            display: none;
+        }
+
+        .box.active { display: block; }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 16px;
+            background: var(--card);
+            color: var(--text);
+        }
+
+        .btn-next, .play-btn, .answer-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn-next {
+            background: linear-gradient(45deg, var(--main), var(--second));
+            color: white;
+            width: 100%;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--main);
+            width: 0%;
+            transition: 0.3s;
+        }
+
+        .ear { font-size: 80px; margin-bottom: 15px; }
+        .frequency { font-size: 28px; font-weight: bold; color: var(--main); margin-bottom: 5px; }
+        .ear-side { font-size: 20px; color: var(--second); font-weight: bold; margin-bottom: 25px; }
+
+        .play-btn {
+            background: linear-gradient(45deg, var(--main), #64b5f6);
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .answers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .answer-btn {
+            flex: 1;
+            background: #eef6ff;
+            color: #222;
+        }
+
+        .answer-btn.yes { background: #e8f5e9; color: var(--success); }
+        .answer-btn.no { background: #ffebee; color: var(--danger); }
+        .answer-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .result-summary {
+            text-align: right;
+            margin-top: 20px;
+        }
+        .result-item {
+            background: rgba(0,0,0,0.02);
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chart-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            direction: ltr;
+        }
+        .chart-bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .chart-bar-bg {
+            width: 35px;
+            height: 120px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .chart-bar-fill {
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(to top, var(--main), var(--second));
+            transition: height 0.5s;
+        }
+        .chart-label {
+            margin-top: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: var(--text);
+        }
+
+        /* تنسيقات قالب الـ PDF */
+        #pdf-template {
+            padding: 40px;
+            background: #ffffff;
+            color: #000000 !important;
+            box-sizing: border-box;
+        }
+        #pdf-template * { color: #000000 !important; text-align: right; }
+        .pdf-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #4da6ff;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .pdf-title { font-size: 28px; font-weight: bold; color: #4da6ff !important; }
+        .pdf-section { margin-bottom: 25px; }
+        .pdf-section h3 {
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #9d7dff !important;
+        }
+        .pdf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .pdf-card {
+            background: #f8fbff;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #e1f0ff;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="bg">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+    </div>
+
+    <div class="top-bar">
+        <div class="logo">
+            <img src="../home/11.png" alt="Smart Hear" onerror="this.src='https://placehold.co/85x85?text=Smart+Hear'">
+        </div>
+        
+        <div class="nav-buttons">
+            <a href="index.html" class="home-btn" title="الصفحة الرئيسية">🏠</a>
+            <button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+        </div>
+    </div>
+
+    <div class="title-box">
+        <h1>🎧 Smart Hear | سماع</h1>
+        <p>منصة الفحص الذكي للسمع للأطفال</p>
+    </div>
+
+    <div class="container">
+
+        <div class="box active" id="step-setup">
+            <h2>مرحلة البيانات الأساسية</h2>
+            <p style="color: var(--gray); margin-bottom: 20px;">يرجى إدخال بيانات الطفل قبل بدء الاختبار</p>
+            <div class="form-group">
+                <label>اسم الطفل:</label>
+                <input type="text" id="child-name" placeholder="مثال: أحمد محمد">
+            </div>
+            <div class="form-group">
+                <label>العمر (بالسنوات):</label>
+                <input type="number" id="child-age" placeholder="مثال: 7">
+            </div>
+            <button class="btn-next" onclick="startTest()">ابدأ الاختبار التلقائي 🚀</button>
+        </div>
+
+        <div class="box" id="step-test">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="ear" id="ear-icon">👂</div>
+            <div class="frequency" id="freq-display">التردد: 250Hz</div>
+            <div class="ear-side" id="side-display">الأذن: اليسرى</div>
+
+            <button class="play-btn" id="btn-play" onclick="playTone()">🔊 تشغيل الصوت</button>
+
+            <div class="answers">
+                <button class="answer-btn yes" id="btn-yes" onclick="submitAnswer(true)" disabled>✅ سمعت الصوت</button>
+                <button class="answer-btn no" id="btn-no" onclick="submitAnswer(false)" disabled>❌ لم أسمع شيئاً</button>
+            </div>
+            <p style="margin-top: 15px; font-size: 14px; color: var(--gray);">يجب تشغيل الصوت أولاً لتفعيل أزرار الإجابة</p>
+        </div>
+
+        <div class="box" id="step-results">
+            <h2>🎉 اكتمل الاختبار بنجاح!</h2>
+            <p style="color: var(--gray); margin-top:5px;" id="child-info-summary"></p>
+            
+            <div class="result-summary">
+                <h3>📊 ملخص النتائج في الموقع:</h3>
+                <div class="result-item"><span>الأذن اليمنى:</span> <b id="res-right">0 / 6</b></div>
+                <div class="result-item"><span>الأذن اليسرى:</span> <b id="res-left">0 / 6</b></div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar-bg"><div class="chart-bar-fill" id="bar-left" style="height: 0%;"></div></div>
+                    <div class="chart-label">الأذن اليسرى</div>
+                </div>
+                <div class="chart-bar-wrapper">
+                    <div class="chart-bar-bg"><div class="chart-bar-fill" id="bar-right" style="height: 0%;"></div></div>
+                    <div class="chart-label">الأذن اليمنى</div>
+                </div>
+            </div>
+
+            <button class="btn-next" style="margin-top: 20px;" onclick="downloadPDF()">📄 تحميل التقرير الذكي PDF وافتحه</button>
+        </div>
+
+    </div>
+
+    <div id="pdf-template" style="display: none; width: 800px;">
+        <div class="pdf-header" style="direction: rtl;">
+            <div>
+                <div class="pdf-title">منصة سماع | Smart Hear</div>
+                <p style="font-size: 14px; color: #555;">تقرير الفحص المؤتمت والتحليل الذكي لاستجابة السمع</p>
+            </div>
+            <div style="font-size: 13px; text-align: left; color:#777;">تاريخ الفحص: <span id="pdf-date"></span></div>
+        </div>
+
+        <div class="pdf-section" style="direction: rtl;">
+            <h3>👤 أولاً: بيانات الطفل الأساسية</h3>
+            <div class="pdf-grid">
+                <div class="pdf-card"><b>اسم الطفل:</b> <span id="pdf-child-name">--</span></div>
+                <div class="pdf-card"><b>العمر:</b> <span id="pdf-child-age">--</span> سنوات</div>
+            </div>
+        </div>
+
+        <div class="pdf-section" style="direction: rtl;">
+            <h3>📊 ثانياً: ملخص درجات الاستجابة (من 6 ترددات)</h3>
+            <div class="pdf-grid">
+                <div class="pdf-card" style="border-right: 5px solid #4da6ff;"><b>الأذن اليمنى:</b> <span id="pdf-res-right">0 / 6</span></div>
+                <div class="pdf-card" style="border-right: 5px solid #9d7dff;"><b>الأذن اليسرى:</b> <span id="pdf-res-left">0 / 6</span></div>
+            </div>
+        </div>
+
+        <div class="pdf-section" style="direction: rtl;">
+            <h3>⏱️ ثالثاً: تحليل سرعة الاستجابة والدقة</h3>
+            <div class="pdf-grid">
+                <div class="pdf-card"><b>متوسط سرعة الاستجابة:</b> <span id="pdf-avg-time">0 ثانية</span></div>
+                <div class="pdf-card"><b>إجمالي مرات طلب إعادة الصوت:</b> <span id="pdf-replays">0 مرات</span></div>
+                <div class="pdf-card"><b>أسرع استجابة تم رصدها:</b> <span id="pdf-fastest">--</span></div>
+                <div class="pdf-card"><b>أبطأ استجابة تم رصدها:</b> <span id="pdf-slowest">--</span></div>
+            </div>
+        </div>
+
+        <div class="pdf-section" style="direction: rtl;">
+            <h3>🤖 رابعاً: التقييم والتحليل الذكي للنظام</h3>
+            <div style="background: #f1f8ff; border-right: 5px solid #4da6ff; padding: 20px; border-radius: 10px; line-height: 1.8; font-size:15px;" id="pdf-ai-text">
+                جاري التحليل...
+            </div>
+        </div>
+
+        <div class="pdf-section" style="direction: rtl; margin-top: 40px; border-top: 1px dashed #ccc; padding-top: 15px;">
+            <p style="font-size: 12px; color: #777; text-align: center;">🚨 ملاحظة إخلاء مسؤولية: هذا التقرير هو نتيجة فحص أولي مؤتمت ولا يعتبر تشخيصاً طبياً نهائياً ويستعمل لأغراض الاسترشاد الأكاديمي والمنزلي فقط.</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+        }
+
+        const frequencies = [250, 500, 1000, 2000, 4000, 8000];
+        const sides = ['left', 'right'];
+        let testSteps = [];
+        let currentStepIndex = 0;
+        
+        let childData = { name: '', age: '' };
+        let testResults = [];
+
+        let tonePlayTime = null;
+        let currentReplayCount = 0;
+        let isTonePlayed = false;
+
+        sides.forEach(side => {
+            frequencies.forEach(freq => {
+                testSteps.push({ frequency: freq, ear: side });
+            });
+        });
+
+        function startTest() {
+            const name = document.getElementById('child-name').value.trim();
+            const age = document.getElementById('child-age').value.trim();
+
+            if (!name || !age) {
+                alert('الرجاء إدخال اسم الطفل وعمره للمتابعة.');
+                return;
+            }
+
+            childData.name = name;
+            childData.age = age;
+
+            document.getElementById('step-setup').classList.remove('active');
+            document.getElementById('step-test').classList.add('active');
+            
+            loadStep();
+        }
+
+        function loadStep() {
+            isTonePlayed = false;
+            currentReplayCount = 0;
+            
+            document.getElementById('btn-yes').disabled = true;
+            document.getElementById('btn-no').disabled = true;
+
+            const currentStep = testSteps[currentStepIndex];
+            
+            document.getElementById('freq-display').innerText = `التردد الحالي: ${currentStep.frequency}Hz`;
+            document.getElementById('side-display').innerText = `الأذن: ${currentStep.ear === 'left' ? 'اليسرى 🎧' : 'اليمنى 🎧'}`;
+            
+            const progressPercent = (currentStepIndex / testSteps.length) * 100;
+            document.getElementById('progress').style.width = `${progressPercent}%`;
+        }
+
+        function playTone() {
+            const currentStep = testSteps[currentStepIndex];
+            
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            const panner = audioContext.createStereoPanner();
+
+            oscillator.type = "sine";
+            oscillator.frequency.value = currentStep.frequency;
+            panner.pan.value = (currentStep.ear === 'left') ? -1 : 1;
+
+            oscillator.connect(gainNode);
+            gainNode.connect(panner);
+            panner.connect(audioContext.destination);
+            gainNode.gain.value = 0.1;
+            
+            oscillator.start();
+            
+            if (!isTonePlayed) {
+                tonePlayTime = performance.now();
+                isTonePlayed = true;
+                document.getElementById('btn-yes').disabled = false;
+                document.getElementById('btn-no').disabled = false;
+            } else {
+                currentReplayCount++;
+            }
+
+            setTimeout(() => { oscillator.stop(); }, 1200);
+        }
+
+        function submitAnswer(heard) {
+            const responseTime = ((performance.now() - tonePlayTime) / 1000).toFixed(2);
+            const currentStep = testSteps[currentStepIndex];
+
+            testResults.push({
+                frequency: currentStep.frequency,
+                ear: currentStep.ear,
+                heard: heard,
+                responseTime: parseFloat(responseTime),
+                replayCount: currentReplayCount
+            });
+
+            currentStepIndex++;
+
+            if (currentStepIndex < testSteps.length) {
+                loadStep();
+            } else {
+                finishTest();
+            }
+        }
+
+        function finishTest() {
+            document.getElementById('step-test').classList.remove('active');
+            document.getElementById('step-results').classList.add('active');
+
+            document.getElementById('child-info-summary').innerText = `الطفل: ${childData.name} | العمر: ${childData.age} سنوات`;
+
+            let rightHeard = testResults.filter(r => r.ear === 'right' && r.heard).length;
+            let leftHeard = testResults.filter(r => r.ear === 'left' && r.heard).length;
+            
+            document.getElementById('res-right').innerText = `${rightHeard} / 6`;
+            document.getElementById('res-left').innerText = `${leftHeard} / 6`;
+            document.getElementById('bar-left').style.height = `${(leftHeard / 6) * 100}%`;
+            document.getElementById('bar-right').style.height = `${(rightHeard / 6) * 100}%`;
+
+            document.getElementById('pdf-child-name').innerText = childData.name;
+            document.getElementById('pdf-child-age').innerText = childData.age;
+            document.getElementById('pdf-res-right').innerText = `${rightHeard} / 6`;
+            document.getElementById('pdf-res-left').innerText = `${leftHeard} / 6`;
+            document.getElementById('pdf-date').innerText = new Date().toLocaleDateString('ar-EG');
+
+            let totalTime = 0;
+            let totalReplays = 0;
+            let heardItems = testResults.filter(r => r.heard);
+            
+            testResults.forEach(r => totalReplays += r.replayCount);
+            heardItems.forEach(r => totalTime += r.responseTime);
+            
+            let avgTime = heardItems.length > 0 ? (totalTime / heardItems.length).toFixed(2) : 0;
+            document.getElementById('pdf-avg-time').innerText = `${avgTime} ثانية`;
+            document.getElementById('pdf-replays').innerText = `${totalReplays} مرة`;
+
+            let fastest = { frequency: '--', responseTime: Infinity };
+            let slowest = { frequency: '--', responseTime: -Infinity };
+
+            heardItems.forEach(r => {
+                if (r.responseTime < fastest.responseTime) fastest = r;
+                if (r.responseTime > slowest.responseTime) slowest = r;
+            });
+
+            document.getElementById('pdf-fastest').innerText = fastest.frequency !== '--' ? `${fastest.frequency}Hz (${fastest.responseTime}ث)` : '--';
+            document.getElementById('pdf-slowest').innerText = slowest.frequency !== '--' ? `${slowest.frequency}Hz (${slowest.responseTime}ث)` : '--';
+
+            let analysisHTML = '';
+            if (rightHeard === 6 && leftHeard === 6) {
+                analysisHTML = `استجابة الطفل ممتازة وشاملة لجميع النغمات والترددات الصوتية في كلتا الأذنين بشكل طبيعي تماماً ومثالي. متوسط سرعة استجابة الطفل للمؤثرات هو (${avgTime} ثانية) مما يعكس دقة انتباه وتركيز عالية جداً في التفاعل مع الأصوات الموجهة لكل قناة سمعية على حدة.`;
+            } else if (rightHeard < 3 || leftHeard < 3) {
+                analysisHTML = `لوحظ وجود عدم استجابة لبعض الترددات الهامة أثناء الفحص (الأذن اليمنى: ${rightHeard}/6، الأذن اليسرى: ${leftHeard}/6). قد يعود ذلك لعدم فهم الطفل لطريقة الاختبار أو لوجود ضوضاء ومشتتات في بيئة الفحص الحالية. يُوصى بشدة بإعادة الفحص في مكان مغلق وهادئ جداً باستخدام سماعات رأس ممتازة، وفي حال تكرار النتيجة يُفضل عرض التقرير على طبيب أنف وأذن وحنجرة للتحقق والاطمئنان الكامل.`;
+            } else {
+                analysisHTML = `استجاب الطفل لغالبية الترددات الأساسية بنجاح. يلاحظ النظام أن أعلى كفاءة وأسرع ردة فعل كانت عند الترددات المتوسطة والمنخفضة، في حين لوحظ وجود بطء نسبي أو تخطي لبعض الترددات المرتفعة جداً مثل (${slowest.frequency || '8000'}Hz)، وهو سلوك متوقع وشائع في الفحوصات المنزلية ولا يستدعي القلق بل يفضل التحقق منه مستقبلاً.`;
+            }
+            document.getElementById('pdf-ai-text').innerHTML = analysisHTML;
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('pdf-template');
+            element.style.display = 'block';
+
+            const options = {
+                margin:       10,
+                filename:     `تقرير_سماع_${childData.name}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(options).from(element).save().then(() => {
+                element.style.display = 'none';
+            }).catch(err => {
+                element.style.display = 'none';
+                console.error(err);
+            });
+        }
+    </script>
+</body>
+</html>

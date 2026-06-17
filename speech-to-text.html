@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | تحويل الكلام والنص</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f0f8ff;
+--panel:#ffffff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+--gray: gray;
+}
+
+.dark{
+--bg:#0b1522;
+--panel:#182635;
+--text:#ffffff;
+--gray: #aaa;
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.4s;
+color:var(--text);
+}
+
+/* الشريط العلوي */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+background: var(--panel);
+padding: 15px 25px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,.05);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-weight:800;
+color:var(--main);
+font-size:22px;
+}
+
+.logo img{
+width:55px;
+height:55px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid var(--main);
+}
+
+.controls{
+display: flex;
+gap: 12px;
+align-items: center;
+}
+
+.theme-btn, .home-btn{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:20px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+transition: .3s;
+}
+
+.theme-btn{ background:#ffd54f; }
+.home-btn{ background: var(--main); color: white !important; }
+.home-btn:hover { transform: scale(1.1); }
+
+/* صندوق المحتوى الرئيسي */
+.main-container {
+background: var(--panel);
+max-width: 700px;
+margin: 0 auto;
+padding: 30px;
+border-radius: 30px;
+box-shadow: 0 10px 25px rgba(0,0,0,.05);
+text-align: center;
+}
+
+.main-container h1 {
+font-size: 26px;
+margin-bottom: 10px;
+color: var(--main);
+font-weight: 800;
+}
+
+.main-container p {
+color: var(--gray);
+margin-bottom: 20px;
+}
+
+/* صندوق النص */
+.text-box {
+width: 100%;
+height: 180px;
+padding: 15px;
+font-size: 18px;
+border: 2px solid #e1f0ff;
+border-radius: 20px;
+background: var(--bg);
+color: var(--text);
+resize: none;
+outline: none;
+transition: 0.3s;
+margin-bottom: 20px;
+text-align: right;
+}
+
+.text-box:focus {
+border-color: var(--main);
+box-shadow: 0 0 10px rgba(77, 166, 255, 0.2);
+}
+
+/* أزرار التحكم بالتفاعل */
+.action-buttons {
+display: flex;
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+margin-bottom: 15px;
+}
+
+.action-btn {
+padding: 12px 25px;
+font-size: 16px;
+font-weight: bold;
+border: none;
+border-radius: 15px;
+cursor: pointer;
+transition: 0.3s;
+display: flex;
+align-items: center;
+gap: 10px;
+color: white;
+}
+
+.speak-btn {
+background: linear-gradient(45deg, var(--main), var(--second));
+}
+
+.listen-btn {
+background: #2e7d32;
+}
+
+.listen-btn.listening {
+background: #d32f2f;
+animation: pulse 1.5s infinite;
+}
+
+.clear-btn {
+background: #757575;
+}
+
+/* حالة الميكروفون */
+.status-msg {
+font-size: 15px;
+font-weight: bold;
+color: var(--main);
+min-height: 25px;
+margin-top: 10px;
+}
+
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.03); }
+100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+<div class="logo">
+<img src="../home/11.png" alt="شعار سماع" onerror="this.src='https://placehold.co/55x55?text=S'">
+<span>سماع</span>
+</div>
+<div class="controls">
+<a href="index.html" class="home-btn" title="الصفحة الرئيسية">🏠</a>
+<button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+</div>
+</div>
+
+<div class="main-container">
+<h1>🗣️ المساعد الذكي للنطق والكتابة</h1>
+<p>اكتب ليقرأ الموقع بصوت واضح، أو تحدث ليكتب الموقع ما تقوله تلقائياً!</p>
+
+<textarea id="textInput" class="text-box" placeholder="اكتب شيئاً هنا، أو اضغط على زر الميكروفون وتحدث..."></textarea>
+
+<div class="action-buttons">
+<button class="action-btn speak-btn" onclick="textToSpeech()">🔊 اسمع النص</button>
+<button id="listenBtn" class="action-btn listen-btn" onclick="speechToText()">🎙️ ابدأ التحدث</button>
+<button class="action-btn clear-btn" onclick="clearText()">🗑️ مسح</button>
+</div>
+
+<div id="statusMessage" class="status-msg"></div>
+</div>
+
+<script>
+const textInput = document.getElementById("textInput");
+const statusMessage = document.getElementById("statusMessage");
+const listenBtn = document.getElementById("listenBtn");
+
+let recognition;
+let isListening = false;
+
+if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+recognition = new SpeechRecognition();
+recognition.lang = "ar-SA";
+recognition.continuous = true;
+recognition.interimResults = false;
+
+recognition.onresult = function(event) {
+let currentResultIndex = event.resultIndex;
+let transcript = event.results[currentResultIndex][0].transcript;
+textInput.value += transcript + " ";
+};
+
+recognition.onerror = function(event) {
+console.error("خطأ في التعرف على الصوت:", event.error);
+statusMessage.innerHTML = "⚠️ تأكد من تفعيل صلاحية الميكروفون في متصفحك.";
+stopListeningMode();
+};
+
+recognition.onend = function() {
+if (isListening) {
+recognition.start();
+}
+};
+} else {
+listenBtn.style.display = "none";
+statusMessage.innerHTML = "❌ متصفحك الحالي لا يدعم تحويل الكلام إلى نص، جرب متصفح Google Chrome.";
+}
+
+function speechToText() {
+if (!recognition) return;
+
+if (!isListening) {
+try {
+recognition.start();
+isListening = true;
+listenBtn.classList.add("listening");
+listenBtn.innerHTML = "🛑 أوقف الاستماع";
+statusMessage.innerHTML = "🎙️ أنا أستمع إليك الآن.. تفضل بالتحدث!";
+} catch (e) {
+console.log(e);
+}
+} else {
+stopListeningMode();
+}
+}
+
+function stopListeningMode() {
+if (recognition && isListening) {
+recognition.stop();
+}
+isListening = false;
+listenBtn.classList.remove("listening");
+listenBtn.innerHTML = "🎙️ ابدأ التحدث";
+statusMessage.innerHTML = "✅ تم حفظ النص المسموع بنجاح.";
+}
+
+function textToSpeech() {
+let text = textInput.value.trim();
+if (text === "") {
+statusMessage.innerHTML = "⚠️ فضلاً اكتب أي نص في الصندوق أولاً ليتم نطقه!";
+return;
+}
+
+statusMessage.innerHTML = "🔊 جاري النطق الآن...";
+window.speechSynthesis.cancel();
+
+let msg = new SpeechSynthesisUtterance(text);
+
+let voices = window.speechSynthesis.getVoices();
+let arabicVoice = voices.find(voice => voice.lang.startsWith('ar'));
+
+if (arabicVoice) {
+msg.voice = arabicVoice;
+}
+
+msg.lang = "ar-SA";
+msg.rate = 0.85;
+msg.pitch = 1.0;
+
+msg.onend = function() {
+statusMessage.innerHTML = "✨ انتهى النطق.";
+};
+
+window.speechSynthesis.speak(msg);
+}
+
+function clearText() {
+textInput.value = "";
+statusMessage.innerHTML = "";
+if (isListening) stopListeningMode();
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+speechSynthesis.onvoiceschanged = window.speechSynthesis.getVoices;
+}
+</script>
+
+</body>
+</html>

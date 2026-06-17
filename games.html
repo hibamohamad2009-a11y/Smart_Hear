@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | الألعاب التعليمية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f5fbff;
+--card:#ffffff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+--gray: gray;
+}
+
+.dark{
+--bg:#081321;
+--card:#132238;
+--text:#ffffff;
+--gray: #aaa;
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.4s;
+}
+
+/* TOP BAR */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+}
+
+.logo img{
+width:70px;
+height:70px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid white;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.nav-buttons {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+
+.theme-btn, .home-btn {
+width:50px;
+height:50px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:22px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+transition: 0.3s;
+}
+
+.theme-btn {
+background:#ffd54f;
+}
+
+.home-btn {
+background: var(--main);
+color: white !important;
+}
+
+.home-btn:hover {
+transform: scale(1.05);
+background: var(--second);
+}
+
+.score-box{
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+padding:20px;
+border-radius:25px;
+text-align:center;
+font-size:25px;
+font-weight:bold;
+margin-bottom:25px;
+}
+
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:25px;
+border-radius:30px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+text-align:center;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+
+.card h2{
+color:var(--text);
+margin-bottom:10px;
+}
+
+.card p{
+color:var(--gray);
+margin-bottom:15px;
+}
+
+.start-btn{
+padding:12px 25px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-bottom:15px;
+font-weight: bold;
+}
+
+/* صندوق عرض الإشارة الكبير للعبة الجديدة */
+.sign-display {
+font-size: 80px;
+margin: 15px 0;
+min-height: 110px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: rgba(77, 166, 255, 0.05);
+border-radius: 20px;
+border: 2px dashed var(--main);
+}
+
+.options{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+margin-top: auto;
+}
+
+.options button{
+padding:15px 20px;
+font-size:18px;
+border:none;
+border-radius:15px;
+background:#eef6ff;
+color: #222;
+cursor:pointer;
+transition:.3s;
+font-weight: 600;
+}
+
+.options button:hover{
+transform:scale(1.05);
+background: #e1f0ff;
+}
+
+.result{
+margin-top:15px;
+font-size:20px;
+font-weight:bold;
+min-height: 30px;
+}
+
+.correct {
+color: #2e7d32;
+}
+
+.incorrect {
+color: #c62828;
+}
+
+.neutral {
+color: var(--main);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+
+<div class="logo">
+<img src="../home/11.png" alt="سماع" onerror="this.src='https://placehold.co/70x70?text=Smart+Hear'">
+</div>
+
+<div class="nav-buttons">
+<a href="index.html" class="home-btn" title="الصفحة الرئيسية">🏠</a>
+<button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+</div>
+
+</div>
+
+<div class="score-box">
+🏆 نقاطي: <span id="score">0</span>
+</div>
+
+<div class="games">
+
+<div class="card">
+<div>
+<h2>🤟 لعبة لغة الإشارة الذكية</h2>
+<p>انظر إلى الإشارة المعروضة وخمّن الكلمة الصحيحة المعبرة عنها!</p>
+</div>
+
+<button class="start-btn" onclick="startSignGame()">
+إظهار إشارة جديدة 🎲
+</button>
+
+<div class="sign-display" id="signDisplay">❓</div>
+
+<div class="options">
+<button onclick="checkSign('مرحباً')"> مرحباً</button>
+<button onclick="checkSign('أحبك')"> أحبك</button>
+<button onclick="checkSign('شكراً')"> شكراً</button>
+<button onclick="checkSign('ممتاز')"> ممتاز</button>
+</div>
+
+<div id="signResult" class="result neutral"></div>
+</div>
+
+<div class="card">
+<div>
+<h2>🎧 أين الصوت؟</h2>
+<p>اضغط تشغيل ثم حدد من أين جاء الصوت</p>
+</div>
+
+<button class="start-btn" onclick="startDirectionGame()">
+تشغيل الصوت 🔊
+</button>
+
+<div class="options">
+<button onclick="checkDirection('left')">⬅️ اليسار</button>
+<button onclick="checkDirection('right')">➡️ اليمين</button>
+</div>
+
+<div id="directionResult" class="result neutral"></div>
+</div>
+
+<div class="card">
+<div>
+<h2>🍎 اسمع واختر الصورة</h2>
+<p>استمع للكلمة المنطوقة ثم اختر الفاكهة الصحيحة</p>
+</div>
+
+<button class="start-btn" onclick="startImageGame()">
+تشغيل الكلمة 🗣️
+</button>
+
+<div class="options">
+<button onclick="checkImage('🍎')">🍎</button>
+<button onclick="checkImage('🍌')">🍌</button>
+<button onclick="checkImage('🍓')">🍓</button>
+<button onclick="checkImage('🍇')">🍇</button>
+</div>
+
+<div id="imageResult" class="result neutral"></div>
+</div>
+
+</div>
+
+<script>
+
+let score = 0;
+let correctSign = "";
+let correctDirection = "";
+let correctImage = "";
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+function addScore(){
+score += 10;
+document.getElementById("score").innerHTML = score;
+}
+
+function speak(text){
+window.speechSynthesis.cancel();
+let msg = new SpeechSynthesisUtterance(text);
+msg.lang = "ar-SA";
+window.speechSynthesis.speak(msg);
+}
+
+/* لعبة لغة الإشارة الجديدة */
+function startSignGame() {
+let signs = [
+{ emoji: "👋", word: "مرحباً" },
+{ emoji: "🤟", word: "أحبك" },
+{ emoji: "🙏", word: "شكراً" },
+{ emoji: "👍", word: "ممتاز" }
+];
+
+let r = signs[Math.floor(Math.random() * signs.length)];
+correctSign = r.word;
+
+document.getElementById("signDisplay").innerHTML = r.emoji;
+let resDiv = document.getElementById("signResult");
+resDiv.className = "result neutral";
+resDiv.innerHTML = "🤔 ماذا تعني هذه الإشارة؟";
+}
+
+function checkSign(ans) {
+let resDiv = document.getElementById("signResult");
+if(!correctSign) {
+resDiv.innerHTML = "⚠️ فضلاً اضغط على زر إظهار إشارة جديدة أولاً!";
+return;
+}
+
+if(ans === correctSign) {
+addScore();
+resDiv.className = "result correct";
+resDiv.innerHTML = "🎉 بطل! إجابة صحيحة وفهم ذكي للإشارة.";
+correctSign = ""; 
+} else {
+resDiv.className = "result incorrect";
+resDiv.innerHTML = "❌ حاول مرة أخرى، انظر لشكل اليد جيداً!";
+}
+}
+
+/* لعبة الاتجاه السمعي */
+function startDirectionGame(){
+correctDirection = Math.random() > 0.5 ? "left" : "right";
+
+let ctx = new (window.AudioContext || window.webkitAudioContext)();
+let osc = ctx.createOscillator();
+let panner = ctx.createStereoPanner();
+
+panner.pan.value = correctDirection === "left" ? -1 : 1;
+osc.frequency.value = 600;
+
+osc.connect(panner);
+panner.connect(ctx.destination);
+
+osc.start();
+setTimeout(() => osc.stop(), 600);
+
+let resDiv = document.getElementById("directionResult");
+resDiv.className = "result neutral";
+resDiv.innerHTML = "🔊 استمع جيداً.. من أين خرج الصوت؟";
+}
+
+function checkDirection(ans){
+let resDiv = document.getElementById("directionResult");
+if(!correctDirection) {
+resDiv.innerHTML = "⚠️ فضلاً اضغط على زر تشغيل الصوت أولاً!";
+return;
+}
+
+if(ans === correctDirection){
+addScore();
+resDiv.className = "result correct";
+resDiv.innerHTML = "🎉 إجابة صحيحة! ذكاء سمعي رائع.";
+correctDirection = "";
+}else{
+resDiv.className = "result incorrect";
+resDiv.innerHTML = "❌ ركز واشحن طاقتك ثم حاول مرة أخرى!";
+}
+}
+
+/* لعبة تمييز الكلمات والصور */
+function startImageGame(){
+let words = [
+["🍎","تفاحة"],
+["🍌","موز"],
+["🍓","فراولة"],
+["🍇","عنب"]
+];
+
+let r = words[Math.floor(Math.random()*words.length)];
+correctImage = r[0];
+
+let resDiv = document.getElementById("imageResult");
+resDiv.className = "result neutral";
+resDiv.innerHTML = "🗣️ جاري نطق الكلمة الآن...";
+
+speak(r[1]);
+}
+
+function checkImage(ans){
+let resDiv = document.getElementById("imageResult");
+if(!correctImage) {
+resDiv.innerHTML = "⚠️ اضغط على زر تشغيل الكلمة أولاً!";
+return;
+}
+
+if(ans === correctImage){
+addScore();
+resDiv.className = "result correct";
+resDiv.innerHTML = "🎉 ممتاز! الكلمة تطابق الصورة تماماً.";
+correctImage = "";
+}else{
+resDiv.className = "result incorrect";
+resDiv.innerHTML = "❌ ليست هي، استمع مجدداً للكلمة.";
+}
+}
+
+</script>
+
+</body>
+</html>

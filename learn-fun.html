@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | الفيديوهات التعليمية</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f5fbff;
+--card:#ffffff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+--gray: gray;
+}
+
+.dark{
+--bg:#081321;
+--card:#132238;
+--text:#ffffff;
+--gray: #aaa;
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.4s;
+}
+
+/* TOP BAR */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+}
+
+.logo img{
+width:70px;
+height:70px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid white;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.nav-buttons {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+
+.theme-btn, .home-btn {
+width:50px;
+height:50px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:22px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+transition: 0.3s;
+}
+
+.theme-btn {
+background:#ffd54f;
+}
+
+.home-btn {
+background: var(--main);
+color: white !important;
+}
+
+.home-btn:hover {
+transform: scale(1.05);
+background: var(--second);
+}
+
+.header-box{
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+margin-bottom:25px;
+}
+
+.header-box h1{
+font-size:26px;
+margin-bottom:5px;
+}
+
+.videos-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:15px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+transition: .3s;
+}
+
+.card:hover {
+transform: translateY(-5px);
+}
+
+.video-container {
+position: relative;
+width: 100%;
+padding-bottom: 56.25%; /* نسبة العرض إلى الارتفاع 16:9 للفيديو */
+height: 0;
+border-radius: 18px;
+overflow: hidden;
+box-shadow: 0 5px 15px rgba(0,0,0,.05);
+background: #000;
+}
+
+.video-container iframe {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+border: 0;
+}
+
+.footer {
+margin-top: 30px;
+text-align: center;
+color: var(--gray);
+font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+
+<div class="logo">
+<img src="../home/11.png" alt="سماع" onerror="this.src='https://placehold.co/70x70?text=Smart+Hear'">
+</div>
+
+<div class="nav-buttons">
+<a href="index.html" class="home-btn" title="الصفحة الرئيسية">🏠</a>
+<button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+</div>
+
+</div>
+
+<div class="header-box">
+<h1>📺 مكتبة المرئيات التعليمية</h1>
+<p>مجموعة من الفيديوهات التعليمية الممتعة ولغة الإشارة للأطفال</p>
+</div>
+
+<div class="videos-grid">
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 99.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 88.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 7.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 5.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/عيديو 11.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/WhatsApp Video 2026-06-11 at 9.25.45 PM.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 1..mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 111.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../pages/فيديو 2.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card">
+<div class="video-container">
+<iframe src="../home/فيديو 3.mp4" allowfullscreen></iframe>
+</div>
+</div>
+
+</div>
+
+<div class="footer">
+💙 موقع سماع - مشاهدة ممتعة وتعلم شيق ومثمر لكل الأبطال
+</div>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

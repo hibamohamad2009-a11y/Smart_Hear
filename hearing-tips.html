@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | نصائح للسمع</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f5fbff;
+--card:#ffffff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+--gray: gray;
+}
+
+.dark{
+--bg:#081321;
+--card:#132238;
+--text:#ffffff;
+--gray: #aaa;
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.3s;
+}
+
+/* top bar */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{
+width:70px;
+height:70px;
+border-radius:50%;
+overflow:hidden;
+border:3px solid var(--main);
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.nav-buttons {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+
+.btn, .home-btn {
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+text-decoration: none;
+transition: 0.3s;
+}
+
+.btn {
+background:#ffd54f;
+}
+
+.home-btn {
+background: var(--main);
+color: white !important;
+}
+
+.home-btn:hover {
+transform: scale(1.05);
+background: var(--second);
+}
+
+/* header */
+.header{
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+margin-bottom:20px;
+}
+
+.header h1{
+font-size:26px;
+margin-bottom:10px;
+}
+
+/* cards */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:15px;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:25px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.icon{
+font-size:40px;
+margin-bottom:10px;
+}
+
+.card h2{
+color:var(--text);
+margin-bottom:10px;
+font-size:20px;
+}
+
+.card p{
+color:var(--gray);
+font-size:15px;
+line-height:1.7;
+}
+
+/* footer tip */
+.footer{
+margin-top:25px;
+text-align:center;
+color:var(--gray);
+font-size:14px;
+line-height: 1.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+
+<div class="logo">
+<img src="../home/11.png" alt="شعار سماع" onerror="this.src='https://placehold.co/70x70?text=Smart+Hear'">
+</div>
+
+<div class="nav-buttons">
+<a href="index.html" class="home-btn" title="الصفحة الرئيسية">🏠</a>
+<button class="btn" onclick="document.body.classList.toggle('dark')" title="تغيير المظهر">🌙</button>
+</div>
+
+</div>
+
+<div class="header">
+<h1>💡 نصائح للحفاظ على السمع</h1>
+<p>مهم جداً للأطفال وضعاف السمع</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">🔊</div>
+<h2>خفف الصوت</h2>
+<p>لا ترفع صوت السماعات أو التلفاز كثيراً، الصوت العالي يضر الأذن.</p>
+</div>
+
+<div class="card">
+<div class="icon">🎧</div>
+<h2>لا تستخدم السماعات كثيراً</h2>
+<p>استخدم السماعات لفترة قصيرة فقط وخذ راحة بين الاستخدام.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧼</div>
+<h2>نظافة الأذن</h2>
+<p>حافظ على نظافة الأذن بلطف بدون إدخال أدوات حادة أو عود القطن داخلها.</p>
+</div>
+
+<div class="card">
+<div class="icon">⏰</div>
+<h2>خذ راحة</h2>
+<p>إذا شعرت بتعب في الأذن أو طنين، خذ استراحة فوراً في مكان هادئ.</p>
+</div>
+
+<div class="card">
+<div class="icon">👨‍⚕️</div>
+<h2>زيارة الطبيب</h2>
+<p>افحص سمعك بشكل دوري وتأكد من مراجعة الطبيب المختص عند الشعور بأي ألم.</p>
+</div>
+
+<div class="card">
+<div class="icon">🤟</div>
+<h2>تعلم الإشارات</h2>
+<p>تعلم لغة الإشارة والوسائل البصرية يساعدك على التواصل بشكل أفضل وأسهل.</p>
+</div>
+
+<div class="card">
+<div class="icon">💧</div>
+<h2>تجنب دخول الماء</h2>
+<p>احرص على تجفيف الأذن جيداً بعد السباحة أو الاستحمام لمنع حدوث الالتهابات الفطرية.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧱</div>
+<h2>الابتعاد عن الضوضاء</h2>
+<p>تجنب التواجد القريب من الأماكن المزدحمة جداً أو مصادر الأصوات القوية مثل مكبرات الحفلات.</p>
+</div>
+
+<div class="card">
+<div class="icon">🥦</div>
+<h2>الغذاء الصحي للسمع</h2>
+<p>تناول الأطعمة الغنية بالفيتامينات والمعادن مثل الخضروات الورقية والأسماك لدعم صحة الأعصاب السمعية.</p>
+</div>
+
+</div>
+
+<div class="footer">
+💙 منصة سماع تهتم بالأطفال وتهدف لتسهيل التعلم السمعي والبصري وتوفير بيئة تواصل ذكية ونقية.
+</div>
+
+</body>
+</html>

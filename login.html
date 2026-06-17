@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | تسجيل الدخول</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f5fbff;
+--card:#ffffff;
+--text:#222;
+--input:#eef6ff;
+--main:#4da6ff;
+--second:#9d7dff;
+}
+
+.dark{
+--bg:#081321;
+--card:#132238;
+--text:#ffffff;
+--input:#203552;
+}
+
+body{
+background:var(--bg);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow-y:auto;
+transition:.4s;
+}
+
+.bg{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+overflow:hidden;
+}
+
+.circle{
+position:absolute;
+border-radius:50%;
+opacity:.25;
+animation:float 7s infinite ease-in-out;
+}
+
+.circle1{
+width:300px;
+height:300px;
+background:#7ec8ff;
+top:-100px;
+right:-100px;
+}
+
+.circle2{
+width:350px;
+height:350px;
+background:#ffd56f;
+bottom:-120px;
+left:-120px;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-25px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+.card{
+width:100%;
+max-width:550px;
+background:var(--card);
+padding:40px;
+border-radius:35px;
+box-shadow:0 15px 40px rgba(0,0,0,.08);
+position:relative;
+margin:30px 0;
+}
+
+.theme-btn{
+position:absolute;
+top:20px;
+left:20px;
+width:50px;
+height:50px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:20px;
+background:#ffd54f;
+}
+
+.logo{
+text-align:center;
+font-size:80px;
+}
+
+h1{
+text-align:center;
+margin-top:10px;
+margin-bottom:10px;
+color:var(--main);
+}
+
+p{
+text-align:center;
+color:var(--text);
+margin-bottom:25px;
+}
+
+.avatar-title{
+font-weight:bold;
+margin-bottom:10px;
+color:var(--text);
+text-align:center;
+}
+
+.avatars{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-bottom:20px;
+}
+
+.avatar{
+width:80px;
+height:80px;
+border-radius:50%;
+background:#eef6ff;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:40px;
+cursor:pointer;
+border:3px solid transparent;
+transition:.3s;
+}
+
+.avatar:hover{
+transform:scale(1.1);
+}
+
+.avatar.active{
+border-color:var(--main);
+background:#dff1ff;
+}
+
+input{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:var(--input);
+margin-bottom:15px;
+font-size:16px;
+color:var(--text);
+outline:none;
+}
+
+.login-btn{
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.login-btn:hover{
+transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+</div>
+
+<div class="card">
+
+<button class="theme-btn" onclick="toggleTheme()">
+🌙
+</button>
+
+<div class="logo">👂</div>
+
+<h1>مرحباً بك في سماع</h1>
+
+<p>
+ابدأ رحلتك السمعية الممتعة
+</p>
+
+<div class="avatar-title">
+اختر شخصيتك
+</div>
+
+<div class="avatars">
+
+<div class="avatar active">👦</div>
+
+<div class="avatar">👧</div>
+
+</div>
+
+<input type="text" placeholder="اسم الطفل">
+
+<input type="number" placeholder="العمر">
+
+<input type="text" placeholder="اسم ولي الأمر">
+
+<input type="email" placeholder="البريد الإلكتروني">
+
+<input type="password" placeholder="كلمة المرور">
+
+<button class="login-btn"
+onclick="window.location.href='index.html'">
+
+🚀 دخول إلى سماع
+
+</button>
+
+</div>
+
+<script>
+
+function toggleTheme(){
+
+document.body.classList.toggle("dark");
+
+}
+
+const avatars = document.querySelectorAll(".avatar");
+
+avatars.forEach(avatar => {
+
+avatar.addEventListener("click", () => {
+
+avatars.forEach(a => a.classList.remove("active"));
+
+avatar.classList.add("active");
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

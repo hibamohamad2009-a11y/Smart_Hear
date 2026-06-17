@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | مغامرة لغة الإشارة</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght=400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f0f8ff;
+--panel:#ffffff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+--card-bg: linear-gradient(135deg, #fff, #f4f9ff);
+}
+
+.dark{
+--bg:#0b1522;
+--panel:#182635;
+--text:#ffffff;
+--card-bg: linear-gradient(135deg, #1e3146, #132238);
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.4s;
+color:var(--text);
+}
+
+/* الشريط العلوي */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+background: var(--panel);
+padding: 15px 25px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,.05);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-weight:800;
+color:var(--main);
+font-size:22px;
+}
+
+.logo img{
+width:55px;
+height:55px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid var(--main);
+}
+
+.controls{
+display: flex;
+gap: 12px;
+align-items: center;
+}
+
+.theme-btn, .home-btn{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:20px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+transition: .3s;
+}
+
+.theme-btn{ background:#ffd54f; }
+.home-btn{ background: var(--main); color: white !important; }
+.home-btn:hover { transform: scale(1.1); }
+
+/* لوحة الصدارة والنجوم */
+.dashboard {
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: linear-gradient(45deg, var(--main), var(--second));
+color: white;
+padding: 25px;
+border-radius: 25px;
+margin-bottom: 30px;
+box-shadow: 0 10px 25px rgba(77,166,255,.3);
+}
+
+.dashboard h1 { font-size: 26px; font-weight: 800; }
+.stars-box {
+background: rgba(255,255,255,0.2);
+padding: 10px 20px;
+border-radius: 50px;
+font-size: 20px;
+font-weight: bold;
+backdrop-filter: blur(5px);
+}
+
+/* شبكة بطاقات الإشارة */
+.cards-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));
+gap: 20px;
+}
+
+/* تصميم البطاقة */
+.sign-card{
+background: var(--card-bg);
+border: 2px solid transparent;
+padding: 20px;
+border-radius: 22px;
+text-align:center;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,.06);
+transition:.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+}
+
+.sign-card:hover{
+transform:translateY(-8px) scale(1.03);
+border-color: var(--main);
+box-shadow:0 15px 30px rgba(77,166,255,.2);
+}
+
+.hand-sign{
+font-size: 50px;
+margin-bottom: 10px;
+transition: .3s;
+}
+
+.sign-card:hover .hand-sign {
+transform: rotate(10deg) scale(1.1);
+}
+
+.letter-name{
+font-size: 22px;
+font-weight: 800;
+color: var(--text);
+background: rgba(77, 166, 255, 0.1);
+padding: 2px 15px;
+border-radius: 12px;
+width: 100%;
+}
+
+.dark .letter-name {
+background: rgba(255, 255, 255, 0.1);
+}
+
+.tip-bar {
+margin-top: 30px;
+text-align: center;
+font-size: 16px;
+color: gray;
+font-weight: 600;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+<div class="logo">
+<img src="../home/11.png" alt="شعار سماع" onerror="this.src='https://placehold.co/55x55?text=S'">
+<span>سماع</span>
+</div>
+<div class="controls">
+<a href="index.html" class="home-btn" title="الرئيسية">🏠</a>
+<button class="theme-btn" onclick="toggleTheme()">🌙</button>
+</div>
+</div>
+
+<div class="dashboard">
+<div>
+<h1>🚀 مغامرة لغة الإشارة الممتعة</h1>
+<p>اضغط على أي بطاقة لتسمع الحرف وتتعلم حركته السحرية!</p>
+</div>
+<div class="stars-box">
+⭐ النجوم: <span id="starCount">0</span>
+</div>
+</div>
+
+<div class="cards-grid" id="cardsGrid"></div>
+
+<div class="tip-bar">
+🎉 كلما تعلمت حرفاً جديداً، زادت نجومك الذكية!
+</div>
+
+<script>
+const signLanguageData = [
+{ letter: "أ", sign: "☝️", pronunciation: "ألِف" },
+{ letter: "ب", sign: "✋", pronunciation: "باء" },
+{ letter: "ت", sign: "✌️", pronunciation: "تاء" },
+{ letter: "ث", sign: "🤟", pronunciation: "ثاء" },
+{ letter: "ج", sign: "✊", pronunciation: "جيم" },
+{ letter: "ح", sign: "🤚", pronunciation: "حاء" },
+{ letter: "خ", sign: "👋", pronunciation: "خاء" },
+{ letter: "د", sign: "🤙", pronunciation: "دال" },
+{ letter: "ر", sign: "👇", pronunciation: "راء" },
+{ letter: "ز", sign: "👉", pronunciation: "زاي" },
+{ letter: "س", sign: "🙌", pronunciation: "سين" },
+{ letter: "ش", sign: "👐", pronunciation: "شين" },
+{ letter: "ص", sign: "🤛", pronunciation: "صاد" },
+{ letter: "ض", sign: "🤜", pronunciation: "ضاد" },
+{ letter: "ط", sign: "👆", pronunciation: "طاء" },
+{ letter: "ع", sign: "👌", pronunciation: "عين" },
+{ letter: "ف", sign: "👎", pronunciation: "فاء" },
+{ letter: "ق", sign: "👍", pronunciation: "قاف" },
+{ letter: "ك", sign: "🤝", pronunciation: "كاف" },
+{ letter: "ل", sign: "🖐️", pronunciation: "لام" },
+{ letter: "م", sign: "👊", pronunciation: "ميم" },
+{ letter: "ن", sign: "👏", pronunciation: "نون" },
+{ letter: "هـ", sign: "🖖", pronunciation: "هاء" },
+{ letter: "و", sign: "🤏", pronunciation: "واو" },
+{ letter: "ي", sign: "🤞", pronunciation: "ياء" }
+];
+
+let stars = 0;
+const grid = document.getElementById("cardsGrid");
+
+signLanguageData.forEach(item => {
+let card = document.createElement("div");
+card.className = "sign-card";
+
+card.innerHTML = `
+<div class="hand-sign">${item.sign}</div>
+<div class="letter-name">${item.letter}</div>
+`;
+
+card.onclick = () => learnLetter(item.letter, item.pronunciation);
+grid.appendChild(card);
+});
+
+// دالة نطق احترافية تجبر المتصفح على اختيار صوت عربي حقيقي ومفهوم للأطفال
+function learnLetter(letter, pronunciation) {
+stars += 1;
+document.getElementById("starCount").innerText = stars;
+
+window.speechSynthesis.cancel();
+
+// كتابة "حرف" ملحقة بالاسم الكامل للحرف مثل (ألف، باء، تاء) لضمان دقة النطق الفصحى
+let msg = new SpeechSynthesisUtterance("حرف " + pronunciation);
+
+// جلب كافة الأصوات المتاحة بالجهاز واختيار أول صوت يدعم العربية
+let voices = window.speechSynthesis.getVoices();
+let arabicVoice = voices.find(voice => voice.lang.startsWith('ar'));
+
+if (arabicVoice) {
+msg.voice = arabicVoice;
+}
+
+msg.lang = "ar-SA";
+msg.rate = 0.75; // إبطاء السرعة قليلاً ليناسب الأطفال لضعاف السمع
+msg.pitch = 1.1;  // جعل الصوت ناعم وقريب لقلب الطفل
+
+window.speechSynthesis.speak(msg);
+}
+
+// تحميل الأصوات مسبقاً في متصفحات كروم للتأكد من التقاط الصوت العربي فوراً
+if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+speechSynthesis.onvoiceschanged = window.speechSynthesis.getVoices;
+}
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

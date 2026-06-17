@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | الروبوت الذكي الواقعي</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f0f8ff;
+--panel:#ffffff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+--chat-bg:#f5fbfb;
+--user-msg:#4da6ff;
+--ai-msg:#eef6ff;
+--ai-text:#222;
+}
+
+.dark{
+--bg:#0b1522;
+--panel:#182635;
+--text:#ffffff;
+--chat-bg:#111d2b;
+--user-msg:#9d7dff;
+--ai-msg:#1e3146;
+--ai-text:#ffffff;
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.4s;
+color:var(--text);
+height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+/* الشريط العلوي */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background: var(--panel);
+padding: 15px 25px;
+border-radius: 20px;
+box-shadow: 0 8px 20px rgba(0,0,0,.05);
+margin-bottom: 20px;
+flex-shrink: 0;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-weight:800;
+color:var(--main);
+font-size:22px;
+}
+
+.logo img{
+width:55px;
+height:55px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid var(--main);
+}
+
+.controls{
+display: flex;
+gap: 12px;
+align-items: center;
+}
+
+.theme-btn, .home-btn{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:20px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+transition: .3s;
+}
+
+.theme-btn{ background:#ffd54f; }
+.home-btn{ background: var(--main); color: white !important; }
+.home-btn:hover { transform: scale(1.1); }
+
+/* صندوق المحادثة الرئيسي */
+.chat-container {
+background: var(--panel);
+max-width: 800px;
+width: 100%;
+margin: 0 auto;
+border-radius: 25px;
+box-shadow: 0 10px 30px rgba(0,0,0,.05);
+display: flex;
+flex-direction: column;
+flex-grow: 1;
+overflow: hidden;
+border: 1px solid rgba(77, 166, 255, 0.1);
+}
+
+/* هيدر الشات */
+.chat-header {
+background: linear-gradient(45deg, var(--main), var(--second));
+color: white;
+padding: 15px 20px;
+display: flex;
+align-items: center;
+gap: 15px;
+}
+
+.ai-avatar {
+font-size: 30px;
+background: rgba(255,255,255,0.2);
+width: 50px;
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+border-radius: 50%;
+}
+
+.chat-header h2 { font-size: 20px; font-weight: 800; }
+.chat-header p { font-size: 13px; opacity: 0.9; }
+
+/* منطقة الرسائل */
+.chat-messages {
+flex-grow: 1;
+padding: 20px;
+background: var(--chat-bg);
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+/* تصميم فقاعات الرسائل */
+.message {
+max-width: 75%;
+padding: 12px 18px;
+border-radius: 20px;
+font-size: 16px;
+line-height: 1.6;
+word-wrap: break-word;
+animation: fadeIn 0.3s ease-in-out;
+white-space: pre-wrap;
+}
+
+.user-message {
+background: var(--user-msg);
+color: white;
+align-self: flex-start;
+border-bottom-right-radius: 5px;
+}
+
+.ai-message {
+background: var(--ai-msg);
+color: var(--ai-text);
+align-self: flex-end;
+border-bottom-left-radius: 5px;
+box-shadow: 0 3px 10px rgba(0,0,0,.02);
+}
+
+.typing-indicator {
+font-style: italic;
+color: gray;
+font-size: 14px;
+align-self: flex-end;
+}
+
+/* منطقة الإدخال السفلي */
+.chat-input-area {
+padding: 15px 20px;
+background: var(--panel);
+display: flex;
+gap: 12px;
+align-items: center;
+border-top: 1px solid rgba(77, 166, 255, 0.1);
+}
+
+.chat-input {
+flex-grow: 1;
+padding: 14px 20px;
+font-size: 16px;
+border: 2px solid #e1f0ff;
+border-radius: 15px;
+background: var(--bg);
+color: var(--text);
+outline: none;
+transition: 0.3s;
+}
+
+.chat-input:focus {
+border-color: var(--main);
+}
+
+.send-btn {
+background: linear-gradient(45deg, var(--main), var(--second));
+color: white;
+border: none;
+padding: 12px 25px;
+font-size: 16px;
+font-weight: bold;
+border-radius: 15px;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.send-btn:hover {
+transform: scale(1.03);
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+<div class="logo">
+<img src="../home/11.png" alt="شعار سماع" onerror="this.src='https://placehold.co/55x55?text=S'">
+<span>سماع</span>
+</div>
+<div class="controls">
+<a href="index.html" class="home-btn" title="الرئيسية">🏠</a>
+<button class="theme-btn" onclick="toggleTheme()" title="تغيير المظهر">🌙</button>
+</div>
+</div>
+
+<div class="chat-container">
+<div class="chat-header">
+<div class="ai-avatar">🤖</div>
+<div>
+<h2>مساعد سماع الذكي الخبير</h2>
+<p>روبوت واقعي يجيب على كافة الأسئلة ويبحث عن المعلومات الصحيحة 🌐</p>
+</div>
+</div>
+
+<div class="chat-messages" id="chatMessages">
+<div class="message ai-message">
+أهلاً بك! 👋 أنا الروبوت الذكي الخاص بموقع "سماع". يمكنك سؤالي عن أي شيء في العلوم، التاريخ، أو أي سؤال يخطر في بالك، وسأقوم بالبحث والإجابة عليك بصدق ومعلومات دقيقة!
+</div>
+</div>
+
+<div class="chat-input-area">
+<input type="text" id="userInput" class="chat-input" placeholder="اسألني أي سؤال تريد معرفة إجابته الحقيقية..." onkeypress="handleKeyPress(event)">
+<button class="send-btn" onclick="sendMessage()">إرسال 🚀</button>
+</div>
+</div>
+
+<script>
+const chatMessages = document.getElementById("chatMessages");
+const userInput = document.getElementById("userInput");
+
+// 🔴 تأكد من استخدام موديل متاح في حسابك. Gemini 3.5 Flash متاح حالياً.
+const API_KEY = "AQ.Ab8RN6L3PF9IWzGaU3AvUEkXVvygNWro1u7TvcC8wglzGx31tQ"; 
+const MODEL_NAME = "gemini-3.5-flash"; // تم تحديث الموديل ليعمل مع المفتاح
+
+function sendMessage() {
+    let text = userInput.value.trim();
+    if (text === "") return;
+
+    appendMessage(text, "user-message");
+    userInput.value = ""; 
+
+    let typingDiv = document.createElement("div");
+    typingDiv.className = "message typing-indicator";
+    typingDiv.id = "typingIndicator";
+    typingDiv.innerText = "🤔 جاري البحث والتفكير في الإجابة...";
+    chatMessages.appendChild(typingDiv);
+    scrollToBottom();
+
+    fetchAIResponse(text);
+}
+
+function appendMessage(text, className) {
+    let msgDiv = document.createElement("div");
+    msgDiv.className = `message ${className}`;
+    msgDiv.innerText = text;
+    chatMessages.appendChild(msgDiv);
+    scrollToBottom();
+}
+
+async function fetchAIResponse(prompt) {
+    const indicator = document.getElementById("typingIndicator");
+    
+    if (API_KEY === "ضع_المفتاح_هنا" || API_KEY === "") {
+        if(indicator) indicator.remove();
+        appendMessage("⚠️ يرجى وضع مفتاح الـ API الصحيح في الكود.", "ai-message");
+        return;
+    }
+
+    try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${API_KEY}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }]
+            })
+        });
+
+        const data = await response.json();
+        if(indicator) indicator.remove();
+
+        if (data.candidates && data.candidates[0].content && data.candidates[0].content.parts[0].text) {
+            let aiReply = data.candidates[0].content.parts[0].text;
+            appendMessage(aiReply, "ai-message");
+        } else if (data.error) {
+            console.error("API Error:", data.error);
+            appendMessage(`❌ خطأ من الخادم: ${data.error.message}`, "ai-message");
+        } else {
+            appendMessage("❌ عذراً، واجهت مشكلة في معالجة الرد. تأكد من سلامة المفتاح وصلاحيته.", "ai-message");
+        }
+
+    } catch (error) {
+        console.error("Error fetching AI:", error);
+        if(indicator) indicator.remove();
+        appendMessage("❌ حدث خطأ أثناء الاتصال بالخادم. يرجى التحقق من اتصال الإنترنت.", "ai-message");
+    }
+}
+
+function handleKeyPress(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+}
+
+function scrollToBottom() {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>

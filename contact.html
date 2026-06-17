@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>سماع | تواصل معنا</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+:root{
+--bg:#f5fbff;
+--card:#fff;
+--text:#222;
+--main:#4da6ff;
+--second:#9d7dff;
+}
+
+.dark{
+--bg:#081321;
+--card:#132238;
+--text:#fff;
+}
+
+body{
+background:var(--bg);
+padding:20px;
+transition:.3s;
+}
+
+/* top bar */
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.logo{
+width:70px;
+height:70px;
+border-radius:50%;
+overflow:hidden;
+border:3px solid var(--main);
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.btn{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+background:#ffd54f;
+cursor:pointer;
+font-size:18px;
+}
+
+/* header */
+.header{
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+padding:25px;
+border-radius:25px;
+text-align:center;
+margin-bottom:20px;
+}
+
+/* card */
+.card{
+background:var(--card);
+padding:20px;
+border-radius:25px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.card h2{
+margin-bottom:15px;
+color:var(--text);
+}
+
+/* inputs */
+input,
+textarea{
+width:100%;
+padding:12px;
+margin-bottom:12px;
+border:none;
+border-radius:15px;
+background:#eef6ff;
+font-size:15px;
+outline:none;
+}
+
+textarea{
+height:120px;
+resize:none;
+}
+
+.send{
+width:100%;
+padding:12px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.contact-email{
+margin-top:20px;
+text-align:center;
+font-size:18px;
+color:var(--text);
+}
+
+.contact-email a{
+color:var(--main);
+font-weight:bold;
+text-decoration:none;
+}
+
+.info{
+margin-top:15px;
+text-align:center;
+color:gray;
+font-size:14px;
+}
+
+/* زر الصفحة الرئيسية */
+.home-btn{
+display:inline-block;
+margin-top:25px;
+padding:12px 25px;
+background:linear-gradient(45deg,var(--main),var(--second));
+color:white;
+text-decoration:none;
+border-radius:15px;
+font-weight:bold;
+transition:.3s;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+
+<div class="logo">
+<img src="../home/11.png" alt="logo">
+</div>
+
+<button class="btn" onclick="document.body.classList.toggle('dark')">
+🌙
+</button>
+
+</div>
+
+<div class="header">
+<h1>📞 تواصل معنا</h1>
+<p>نحن هنا لمساعدتك دائماً</p>
+</div>
+
+<div class="card">
+
+<h2>أرسل رسالتك</h2>
+
+<input
+type="text"
+id="name"
+placeholder="اسمك"
+required
+>
+
+<input
+type="email"
+id="email"
+placeholder="بريدك الإلكتروني"
+required
+>
+
+<textarea
+id="message"
+placeholder="اكتب رسالتك هنا..."
+required
+></textarea>
+
+<button
+class="send"
+onclick="sendMail()"
+>
+إرسال
+</button>
+
+<div class="contact-email">
+
+📧 البريد الإلكتروني للتواصل
+
+<br><br>
+
+<a href="mailto:jamelaalmastarihi@gmail.com">
+jamelaalmastarihi@gmail.com
+</a>
+
+</div>
+
+<div class="info">
+💡 سيتم الرد عليك قريباً
+</div>
+
+</div>
+
+<div style="text-align:center;">
+<a href="../home/index.html" class="home-btn">
+🏠 العودة إلى الصفحة الرئيسية
+</a>
+</div>
+
+<script>
+
+emailjs.init("YStLXQBXCB3hQcfzV");
+
+function sendMail(){
+
+const name =
+document.getElementById("name").value;
+
+const email =
+document.getElementById("email").value;
+
+const message =
+document.getElementById("message").value;
+
+if(!name || !email || !message){
+
+alert("يرجى تعبئة جميع الحقول");
+
+return;
+
+}
+
+let params = {
+
+from_name: name,
+from_email: email,
+message: message
+
+};
+
+emailjs.send(
+"qunoot_2009",
+"template_7wkfs3i",
+params
+)
+
+.then(function(){
+
+alert("✅ تم إرسال الرسالة بنجاح");
+
+document.getElementById("name").value = "";
+document.getElementById("email").value = "";
+document.getElementById("message").value = "";
+
+})
+
+.catch(function(error){
+
+alert("❌ حدث خطأ أثناء الإرسال");
+
+console.log(error);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
